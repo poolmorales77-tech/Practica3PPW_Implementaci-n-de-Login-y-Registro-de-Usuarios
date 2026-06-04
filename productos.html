@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Productos - Tech3D Store</title>
+
+  <link rel="stylesheet" href="estilo.css">
+
+  <!-- Fuente -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<nav class="top-nav">
+  <a href="login.jsp">Iniciar sesión</a>
+  <a href="registro.jsp">Registro</a>
+</nav>
+
+<header class="hero">
+  <img src="iconos/logo.png" alt="Tech3D Store" class="logo">
+  <p>Contáctanos para cualquier duda o soporte</p>
+</header>
+
+<nav>
+  <a href="index.jsp">Inicio</a>
+  <a class="active" href="productos.html">Productos</a>
+  <a href="contacto.html">Contacto</a>
+  
+</nav>
+
+<!-- FILTRO SIMPLE -->
+<section class="welcome">
+  <h2>Filtrar por categoría</h2>
+  <div class="filtros">
+    <button onclick="filtrar('all')">Todos</button>
+    <button onclick="filtrar('fdm')">FDM</button>
+    <button onclick="filtrar('resina')">Resina</button>
+  </div>
+</section>
+
+<!-- PRODUCTOS -->
+<main class="container">
+  <section class="grid" id="productos">
+
+    <!-- FDM -->
+    <article class="card" data-cat="fdm">
+      <img src="fotos/ender3.jpg" alt="Ender 3">
+      <h3>Ender 3</h3>
+      <p>Perfecta para comenzar en impresión 3D.</p>
+      <span class="price">$220</span>
+      <button onclick="comprar('Ender 3')">Comprar</button>
+    </article>
+
+    <article class="card" data-cat="fdm">
+      <img src="fotos/prusa.jpg" alt="Prusa">
+      <h3>Prusa i3 MK3S+</h3>
+      <p>Alta precisión para uso profesional.</p>
+      <span class="price">$750</span>
+      <button onclick="comprar('Prusa i3 MK3S+')">Comprar</button>
+    </article>
+
+    <!-- RESINA -->
+    <article class="card" data-cat="resina">
+      <img src="fotos/photon.jpg" alt="Photon">
+      <h3>Anycubic Photon</h3>
+      <p>Detalles increíbles con resina.</p>
+      <span class="price">$350</span>
+      <button onclick="comprar('Anycubic Photon')">Comprar</button>
+    </article>
+
+  </section>
+</main>
+
+<footer>
+  <p>© 2026 Tech3D Store</p>
+</footer>
+
+<script>
+function comprar(producto){
+  alert("🛒 " + producto + " agregado al carrito");
+}
+
+/* FILTRO */
+function filtrar(categoria){
+  const productos = document.querySelectorAll(".card");
+
+  productos.forEach(p => {
+    if(categoria === "all"){
+      p.style.display = "block";
+    } else {
+      if(p.getAttribute("data-cat") === categoria){
+        p.style.display = "block";
+      } else {
+        p.style.display = "none";
+      }
+    }
+  });
+}
+</script>
+
+</body>
+</html>
